@@ -42,7 +42,7 @@ public class TravelService {
             log.info("LLM返回内容: {}", response);
             return parseTravelResponse(response);
         } catch (Exception e) {
-            log.error("旅游推荐失败", e);
+            log.error("旅游推荐失败：", e);
             result.setSuccess(false);
             result.setError("旅游推荐失败: " + e.getMessage());
             return result;
