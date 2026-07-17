@@ -1,0 +1,19 @@
+package org.example.traveljava.dto;
+
+import jakarta.validation.constraints.*;
+import lombok.Data;
+
+@Data
+public class TravelRequestDTO {
+    @NotNull(message = "城市不能为空")
+    public String city;
+
+    @NotNull(message = "天数不能为空")
+    @Min(value = 1, message = "天数不能小于1")
+    @Max(value = 30, message = "天数不能大于30")
+    public Integer days;
+
+    @NotNull(message = "预算不能为空")
+    @DecimalMin(value = "100.00", message = "预算不能小于100")
+    public Double budget;
+}
