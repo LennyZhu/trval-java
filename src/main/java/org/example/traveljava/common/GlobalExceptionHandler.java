@@ -1,5 +1,6 @@
 package org.example.traveljava.common;
 
+import org.example.traveljava.exception.BusinessException;
 import org.example.traveljava.vo.Result;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -38,5 +39,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public Result<Void> handleHttpMessageNotReadable(HttpMessageNotReadableException e) {
         return Result.fail(400, "请求体格式错误，请检查JSON格式");
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public Result<Void> handleBusinessException(BusinessException e) {
+        return Result.fail(e.getCode(), e.getMessage());
     }
 }
